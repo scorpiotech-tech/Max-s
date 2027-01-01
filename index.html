@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><script src="/shared/home-1.js"></script><script src="/shared/theme.js"></script><script src="/shared/ev.js"></script><script src="/shared/home-2.js"></script><style>html.mx-wait body{opacity:0}body{transition:opacity .25s}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#9b0101"><link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/shared/assets/apple-touch-icon.png"><meta name="description" content="اطلب من ماكس'S أونلاين — المنيو والعروض وتتبع الطلب"><meta property="og:type" content="website"><meta property="og:site_name" content="MAX'S"><meta property="og:title" content="MAX'S"><meta property="og:description" content="اطلب من ماكس'S أونلاين — المنيو والعروض وتتبع الطلب"><meta property="og:image" content="https://YOUR-DOMAIN/shared/assets/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<title>MAX'S — الصفحة الرئيسية</title>
+<style>
+:root{--accent:#f7c814;--red:#e21b23;--bg:#17172a;--bg2:#202039;--card:#292746;--card2:#332e55;--text:#fff;--muted:#c7c3d6;--line:#51497c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans Arabic",sans-serif}
+.wrap{max-width:560px;margin:auto;min-height:100vh;padding:14px 14px 32px;background:transparent}
+.top{display:flex;align-items:center;justify-content:center;gap:12px}
+.logo{font-weight:900;font-size:24px;letter-spacing:1px;color:var(--red);white-space:nowrap}.gear{border:1px solid #51497c;background:#332e55;color:#fff;border-radius:50%;width:32px;height:32px;font-size:16px;box-shadow:0 4px 16px #00000035;cursor:pointer}
+.hero{margin-top:10px;background:transparent;border:0;border-radius:0;padding:8px 4px 4px;text-align:center;box-shadow:none}
+.hero .brand-image{max-width:168px;max-height:168px;width:168px;height:168px;object-fit:cover;margin:0 auto;display:none}.hero h1{margin:7px 0 4px;font-size:25px;color:#fff;font-weight:900}.hero p{margin:0;color:var(--muted);line-height:1.5;font-size:14px}
+.info{display:grid;grid-template-columns:1fr;gap:9px;margin-top:12px}
+.info button{border:1px solid #51497c;background:#292746;color:#fff;border-radius:15px;padding:11px 16px;box-shadow:0 5px 18px #00000025;cursor:pointer;display:flex;align-items:center;justify-content:space-between;text-align:right}
+.info b{font-size:15px}.info span{color:var(--muted);font-size:12px}
+.section{margin-top:20px}.section h2{font-size:19px;margin:0 0 10px;color:#fff}
+.menu-photo,.slider{background:#292746;border:1px solid #51497c;border-radius:20px;overflow:hidden;box-shadow:0 7px 22px #00000030}
+.menu-photo img,.slider img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.slider{position:relative}.dots{position:absolute;bottom:9px;left:0;right:0;text-align:center}.dots i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff9;margin:0 3px}.dots i.on{background:#fff}
+.actions{margin-top:18px;display:grid;gap:10px}.actions a{display:block;width:100%;text-align:center;text-decoration:none;color:#17172a;background:var(--accent);padding:16px;border-radius:15px;font-weight:800;font-size:17px}.actions a.site-closed{background:#555 !important;color:#fff !important;pointer-events:none;opacity:.8}
+.drawer{position:fixed;inset:0;background:#090913b8;display:none;align-items:flex-start;justify-content:flex-start;padding:60px 14px}.drawer.open{display:flex}
+.panel{width:min(310px,100%);background:#292746;border:1px solid #51497c;color:#fff;border-radius:20px;padding:12px;box-shadow:0 10px 40px #0008}
+.panel h3{margin:5px 8px 12px}.panel a{display:block;padding:14px;border-radius:13px;text-decoration:none;color:#fff;font-weight:700}.panel a:hover{background:#332e55}
+.small{font-size:11px;color:var(--muted);text-align:center;margin-top:18px}
+
+
+.image-modal{position:fixed;inset:0;background:#080812d9;display:none;align-items:center;justify-content:center;padding:18px;z-index:1000}
+.image-modal.open{display:flex}
+.image-modal .box{width:min(92vw,560px);height:min(58vh,560px);background:#292746;border:1px solid #756ba8;border-radius:22px;padding:10px;box-shadow:0 15px 55px #000b;position:relative;display:flex;align-items:center;justify-content:center}
+.image-modal img{max-width:100%;max-height:100%;object-fit:contain;border-radius:15px}
+.image-modal .close{position:absolute;top:8px;left:8px;width:34px;height:34px;border:0;border-radius:50%;background:#e21b23;color:#fff;font-size:18px;cursor:pointer}
+.list-modal .box{height:auto;max-height:70vh;display:block;overflow:auto;padding:18px}
+.modal-title{font-size:20px;font-weight:900;margin:0 0 12px;color:#fff}
+.modal-list{display:grid;gap:9px}.modal-list a,.modal-list div{display:block;padding:13px 14px;border-radius:13px;background:#332e55;color:#fff;text-decoration:none;border:1px solid #51497c}
+
+/* Hero logo: circular presentation */
+.hero-logo-wrap{display:flex;justify-content:center;align-items:center;margin:0 auto 2px;width:88px;height:88px}
+.logo-placeholder,#brandImage{
+  width:82px;height:82px;border-radius:50%;object-fit:cover;
+  border:3px solid #756ba8;background:#332e55;padding:5px;
+  box-shadow:0 8px 24px #0005;
+}
+.logo-placeholder{display:grid;place-items:center;color:#f5c400;font-size:34px;font-weight:900}
+#brandImage{display:none}
+.hero-copy{display:block;text-align:center}
+.info-card{width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 18px;background:#292746;border:1px solid #51497c;border-radius:20px;box-shadow:0 7px 22px #00000025}.info-card b{font-size:17px;color:#fff}.info-card span{font-size:13px;color:#c7c3d6}.social-item,.location-item{display:flex;align-items:center;gap:12px}
+.social-icon,.location-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#40386a;border:1px solid #62578e;font-size:22px;flex:0 0 42px}
+.item-text{min-width:0;flex:1;text-align:right}
+.item-name{font-weight:900;color:#fff}
+.item-url{font-size:12px;color:#c7c3d6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+@media(max-width:600px){.section{margin-top:18px}.section h2{margin-bottom:8px}}
+</style>
+
+<style id="maxs-stability-fix">
+/* Keep the landing page visually stable while the browser scrolls. */
+html,body{width:100%;overflow-x:hidden;overscroll-behavior-x:none;}
+body{overscroll-behavior-y:auto;}
+#maxs-bg{position:fixed !important;top:0;right:0;bottom:0;left:0;width:100vw;height:100vh;}
+.c-slide{aspect-ratio:16/10 !important;}
+</style>
+
+<style id="maxs-theme-final">
+/*
+  Colours come from CSS variables that the site engine sets from the admin panel
+  (admin -> Look). The fallback after each comma is the default theme, so the page
+  looks right even before the settings load.
+*/
+html{min-height:100%;background:var(--l-base,#0a1b3a) !important}
+body{min-height:100vh !important;background:transparent !important;background-image:none !important;position:relative}
+.logo{color:var(--l-brand,#e21b23) !important;text-shadow:0 2px 10px #0009}
+.hero h1{color:var(--l-text,#fff) !important;text-shadow:0 2px 12px #0008}
+.section h2,.modal-title,.item-name,.info b,.info-card b{color:var(--l-text,#fff) !important}
+.hero p,.small,.info span,.info-card span{color:var(--l-muted,#cfe0ff) !important}
+.gear,.info-card,.info button,.menu-photo,.slider,.panel,.image-modal .box,.logo-placeholder,.brand-image{
+  background:var(--l-card,rgba(11,42,91,.72)) !important;
+  border-color:var(--l-line,rgba(255,255,255,.22)) !important;
+  color:var(--l-text,#fff) !important}
+.info-card,.info button,.panel,.image-modal .box{
+  border-radius:var(--l-radius,16px) !important;
+  -webkit-backdrop-filter:none !important;backdrop-filter:none !important}   /* no blur: offers / pictures / viewer stay light */
+.logo-placeholder{color:var(--l-accent,#ffc928) !important}
+.actions a{background:var(--l-accent,#ffc928) !important;color:var(--l-accent-text,#1b1200) !important;border-radius:var(--l-radius,16px) !important}
+.actions a.danger{background:var(--l-danger,#e21b23) !important;color:var(--l-danger-text,#fff) !important}
+</style>
+<style id="maxs-landing-v2">
+/* Logo: bigger circle, smaller text under it */
+.section.empty{display:none !important}
+.hero-logo-wrap{width:174px;height:174px;margin:0 auto 4px}
+.logo-placeholder,#brandImage{width:168px;height:168px;padding:8px;border-width:3px}
+.logo-placeholder{font-size:46px}
+.hero h1{font-size:21px !important;margin:8px 0 3px}
+.hero p{font-size:12.5px !important}
+
+/* Menu + offers slider: one picture at a time, moves by itself, arrows + swipe, tap = bigger */
+.carousel{width:84%;max-width:420px;margin-left:auto;margin-right:auto;position:relative;overflow:hidden;direction:ltr;touch-action:pan-y;-webkit-user-select:none;user-select:none;
+  border-radius:var(--l-radius,16px);border:1px solid var(--l-line,rgba(255,255,255,.22));background:var(--l-card,rgba(11,42,91,.72))}
+.c-viewport{overflow:hidden;width:100%}
+.c-track{display:flex;transition:transform .55s ease;will-change:transform}
+.c-slide{flex:0 0 100%;display:flex;align-items:center;justify-content:center;aspect-ratio:var(--c-ratio,16/10);background:#00000026;cursor:zoom-in}
+.c-slide img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;-webkit-user-drag:none}
+.c-arrow{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;padding:0;border-radius:50%;z-index:2;cursor:pointer;
+  display:grid;place-items:center;font-size:22px;line-height:1;color:#fff;background:#050b1c;border:1px solid rgba(255,255,255,.45);box-shadow:0 2px 10px rgba(0,0,0,.55);opacity:1}
+.c-arrow.prev{left:8px}.c-arrow.next{right:8px}
+.carousel.single .c-arrow,.carousel.single .c-dots{display:none}
+.c-dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.c-dots i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.45);transition:.25s}
+.c-dots i.on{width:18px;background:#fff}
+
+/* Big picture viewer */
+.image-modal .box{width:min(96vw,640px);height:min(86vh,860px);padding:8px}
+.image-modal:not(.list-modal) .box{background:rgba(3,8,20,.96) !important;border-color:rgba(255,255,255,.15) !important}
+.m-arrow{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;padding:0;border-radius:50%;cursor:pointer;z-index:2;
+  display:grid;place-items:center;font-size:24px;line-height:1;color:#fff;background:#050b1c;border:1px solid rgba(255,255,255,.45);box-shadow:0 2px 10px rgba(0,0,0,.55);opacity:1}
+.m-arrow.prev{left:8px}.m-arrow.next{right:8px}
+.image-modal.single .m-arrow{display:none}
+
+/* Social + locations list: small, simple rows (icon + name). No links shown. */
+.list-modal .box{width:min(92vw,380px);height:auto;max-height:72vh;display:block;overflow:auto;padding:14px}
+.modal-title{font-size:17px;margin:2px 4px 10px}
+.modal-list{display:grid;gap:8px}
+.modal-list>a,.modal-list>div{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:14px;text-decoration:none;
+  font-weight:700;font-size:15px;color:var(--l-text,#fff);background:rgba(255,255,255,.07);border:1px solid var(--l-line,rgba(255,255,255,.22))}
+.modal-list>a:active{background:rgba(255,255,255,.14)}
+.ic{width:38px;height:38px;flex:0 0 38px;border-radius:11px;display:grid;place-items:center}
+.nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.go{opacity:.55;font-size:22px;line-height:1}
+</style>
+<style id="maxs-light-overrides">/* light mode (generated from this page's dark styles; colours come from Admin -> light palette) */
+:where(html[data-theme=light]) .gear{border:1px solid var(--line);background:var(--panel);color:var(--text)}
+:where(html[data-theme=light]) .hero h1{color:var(--text)}
+:where(html[data-theme=light]) .info button{border:1px solid var(--line);background:var(--panel);color:var(--text)}
+:where(html[data-theme=light]) .section h2{color:var(--text)}
+:where(html[data-theme=light]) .menu-photo,:where(html[data-theme=light]) .slider{background:var(--panel);border:1px solid var(--line)}
+:where(html[data-theme=light]) .dots i{background:rgba(var(--lt-ink),0.2)}
+:where(html[data-theme=light]) .actions a.site-closed{background:var(--panel) !important;color:var(--text) !important}
+:where(html[data-theme=light]) .drawer{background:var(--panel)}
+:where(html[data-theme=light]) .panel{background:var(--panel);border:1px solid var(--line);color:var(--text)}
+:where(html[data-theme=light]) .panel a{color:var(--text)}
+:where(html[data-theme=light]) .panel a:hover{background:var(--panel)}
+:where(html[data-theme=light]) .image-modal{background:var(--panel)}
+:where(html[data-theme=light]) .image-modal .box{background:var(--panel)}
+:where(html[data-theme=light]) .modal-title{color:var(--text)}
+:where(html[data-theme=light]) .modal-list a,:where(html[data-theme=light]) .modal-list div{background:var(--panel);border:1px solid var(--line);color:var(--text)}
+:where(html[data-theme=light]) .logo-placeholder,:where(html[data-theme=light]) #brandImage{background:var(--panel)}
+:where(html[data-theme=light]) .logo-placeholder{color:#7a6200}
+:where(html[data-theme=light]) .info-card{background:var(--panel);border:1px solid var(--line)}
+:where(html[data-theme=light]) .info-card b{color:var(--text)}
+:where(html[data-theme=light]) .info-card span{color:var(--muted)}
+:where(html[data-theme=light]) .social-icon,:where(html[data-theme=light]) .location-icon{background:var(--panel);border:1px solid var(--line)}
+:where(html[data-theme=light]) .item-name{color:var(--text)}
+:where(html[data-theme=light]) .item-url{color:var(--muted)}
+:where(html[data-theme=light]) .gear,:where(html[data-theme=light]) .info-card,:where(html[data-theme=light]) .info button,:where(html[data-theme=light]) .menu-photo,:where(html[data-theme=light]) .slider,:where(html[data-theme=light]) .panel,:where(html[data-theme=light]) .image-modal .box,:where(html[data-theme=light]) .logo-placeholder,:where(html[data-theme=light]) .brand-image{border-color:var(--l-line,rgba(var(--lt-ink),0.2)) !important}
+:where(html[data-theme=light]) .carousel{border:1px solid var(--l-line,rgba(var(--lt-ink),0.2))}
+:where(html[data-theme=light]) .c-arrow{background:var(--panel);border:1px solid rgba(var(--lt-ink),0.2);color:var(--text)}
+:where(html[data-theme=light]) .c-dots i{background:rgba(var(--lt-ink),0.2)}
+:where(html[data-theme=light]) .image-modal:not(.list-modal) .box{border-color:rgba(var(--lt-ink),0.2) !important}
+:where(html[data-theme=light]) .m-arrow{background:var(--panel);border:1px solid rgba(var(--lt-ink),0.2);color:var(--text)}
+:where(html[data-theme=light]) .modal-list>a,:where(html[data-theme=light]) .modal-list>div{background:rgba(var(--lt-ink),0.13);border:1px solid var(--l-line,rgba(var(--lt-ink),0.2))}
+:where(html[data-theme=light]) .modal-list>a:active{background:rgba(var(--lt-ink),0.2)}
+</style><style id="maxs-landing-v3">
+/* One-screen home page: curved cover + logo on its edge, small cards row, hours + open badge,
+   two full-width sliders that share the leftover height, then the two buttons.
+   Every colour / text / show-hide still comes from the admin through the --l-* variables and data-ui-* attributes. */
+html,body{height:100%;margin:0}
+body{overflow:hidden}
+.wrap{--lg:clamp(64px,calc(var(--h,100dvh)*0.11),88px);max-width:560px;height:100vh;height:100dvh;min-height:0;margin:auto;padding:0 14px max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden}
+.wrap>*{flex-shrink:0}
+.cover{margin:0 -14px;padding:max(10px,env(safe-area-inset-top)) 14px 0;height:calc(clamp(56px,calc(var(--h,100dvh)*0.095),86px) + env(safe-area-inset-top,0px));background:var(--l-card,rgba(11,42,91,.72));border-bottom:3px solid var(--l-line,rgba(255,255,255,.22));border-radius:0 0 50% 50% / 0 0 30px 30px;display:flex;align-items:flex-start;justify-content:center}
+.cover .logo{font-size:clamp(14px,calc(var(--h,100dvh)*0.023),18px);line-height:1.2}
+.hero{margin:0;padding:0;text-align:center}
+.hero-logo-wrap{position:relative;width:var(--lg);height:var(--lg);margin:calc(var(--lg) / -2) auto 4px}
+.logo-placeholder,#brandImage{width:var(--lg);height:var(--lg);padding:6px;border-width:3px}
+.logo-placeholder{font-size:clamp(28px,calc(var(--h,100dvh)*0.05),40px)}
+.hero h1{font-size:clamp(15px,calc(var(--h,100dvh)*0.026),19px) !important;margin:2px 0 1px}
+.hero p{font-size:12px !important;line-height:1.4}
+.info{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.info button{flex:1 1 calc(50% - 4px);min-width:0;padding:7px 12px;gap:6px}
+.info .info-card{flex:1 1 100%;padding:7px 12px}
+.info .ib{min-width:0;display:flex;flex-direction:column;gap:1px;text-align:right}
+.info b,.info-card b{font-size:14px}
+.info span,.info-card span{display:block;font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.info #hours{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2}
+.info button::after{content:"\2039";opacity:.6;font-size:20px;line-height:1}
+.open-badge{flex:0 0 auto;font-style:normal;font-size:12px;padding:4px 10px;border-radius:999px;white-space:nowrap;background:rgba(34,160,80,.25);color:#9df0b5;border:1px solid rgba(34,160,80,.55)}
+.open-badge::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-inline-end:6px}
+.open-badge.off{background:rgba(226,27,35,.22);color:#ffb3b6;border-color:rgba(226,27,35,.55)}
+.open-badge[hidden]{display:none}
+html[data-theme=light] .open-badge{color:#0b6b2e}
+html[data-theme=light] .open-badge.off{color:#a3121a}
+.section{margin-top:8px}
+.section h2{font-size:13px;margin:0 0 5px}
+.wrap>.section.sl{flex:1 1 0;min-height:96px;display:flex;flex-direction:column}
+.sl .carousel{flex:1 1 auto;min-height:0;width:100%;max-width:none;margin:0;position:relative}
+.sl .c-viewport{position:absolute;top:0;right:0;bottom:0;left:0;width:auto}
+.sl .c-track{height:100%}
+.sl .carousel{background:transparent;border:0;border-radius:0;overflow:visible}
+.sl .c-viewport{overflow:hidden}
+.sl .c-slide{aspect-ratio:auto !important;height:100%;background:transparent}
+.sl .c-slide img{width:auto;height:100%;max-width:100%;max-height:100%;object-fit:contain;border-radius:var(--l-radius,16px)}
+.sl .c-slide{flex:0 0 calc(100% / var(--per,2));box-sizing:border-box;padding:0 4px}
+.sl .carousel.few .c-track{justify-content:center}
+.sl .c-dots{position:static;display:flex;justify-content:center;gap:6px;height:7px;margin-top:6px;pointer-events:none}
+.carousel.single + .c-dots{display:none}
+.actions{margin-top:10px;gap:8px}
+.actions a{display:flex;align-items:center;justify-content:center;height:clamp(42px,calc(var(--h,100dvh)*0.062),48px);padding:0;font-size:16px}
+.small{margin:8px 0 0;font-size:11px}
+
+.wrap{height:var(--h,100dvh)}
+</style>
+<script src="/shared/home-3.js"></script>
+
+<link rel="icon" type="image/png" href="/shared/assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/shared/fonts.css"><script src="/shared/pwa.js" defer></script></head>
+<body>
+<script src="/shared/site-engine.js"></script>
+<script src="/shared/home-4.js"></script>
+<main class="wrap">
+  <header class="cover">
+    <div id="brand" class="logo">MAX'S FRIED CHICKEN</div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-logo-wrap">
+      <div id="logoPlaceholder" class="logo-placeholder">M</div>
+      <img id="brandImage" class="brand-image" alt="شعار MAX'S">
+    </div>
+    <div class="hero-copy" data-ui-show="tagline"><h1 id="title">طعمك المفضل وصل</h1>
+    <p id="subtitle">قرمشة وطعم يخلوك ترجع تاني</p></div>
+  </section>
+
+  <section class="info">
+    <button id="locationsBtn" data-ui-show="locations"><div class="ib"><b data-ui-text="locationsLabel">المواقع</b><span id="locations">جاري التحميل...</span></div></button>
+    <button id="socialBtn" data-ui-show="social"><div class="ib"><b data-ui-text="socialLabel">السوشيال ميديا</b><span>تواصل معنا</span></div></button>
+    <div class="info-card" data-ui-show="hours"><div class="ib"><b data-ui-text="hoursLabel">المواعيد</b><span id="hours">مواعيد العمل من الإدارة</span></div><em id="openBadge" class="open-badge" hidden></em></div>
+  </section>
+
+  <section class="section sl" data-ui-show="menu">
+    <h2 data-ui-text="menuTitle">منيو MAX'S</h2>
+    <div class="carousel" id="menuWindow" aria-label="منيو MAX'S">
+      <div class="c-viewport"><div class="c-track" id="menuTrack"></div></div>
+    </div>
+    <div class="c-dots" id="menuDots"></div></section>
+
+  <section class="section sl" data-ui-show="offers">
+    <h2 data-ui-text="offersTitle">العروض</h2>
+    <div class="carousel" id="offersWindow" aria-label="عروض MAX'S">
+      <div class="c-viewport"><div class="c-track" id="offersTrack"></div></div>
+    </div>
+    <div class="c-dots" id="offersDots"></div></section>
+
+  <section class="actions">
+    <a href="/menu/" data-ui-show="order" data-ui-link="order" data-ui-text="orderBtn">اطلب الآن</a>
+    <a href="/complaints/" class="danger" data-ui-show="complaints" data-ui-link="complaints" data-ui-text="complaintsBtn">الشكاوى</a>
+  </section>
+  <div class="small" data-ui-show="footer" data-ui-text="footer">© MAX'S</div>
+  
+
+  <!-- MK Systems credit: بتشيله بمسح البلوك ده كله -->
+  <div class="mk-credit">
+    <svg class="mk-logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#fff" fill-opacity=".14"/><path d="M6 23V9l5 8 5-8v14M19 9v14M19 16l7-7M19 16l7 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="mk-name">MK Systems</span><span class="mk-sep">|</span>
+    <a class="mk-phone" href="tel:+201060625097" dir="ltr">010 6062 5097</a>
+  </div>
+  <style>
+  .mk-credit{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px auto 0;padding:0 0 max(10px,env(safe-area-inset-bottom));font:500 12px/1 system-ui,sans-serif;color:rgba(255,255,255,.55);letter-spacing:.3px;direction:ltr;position:static}
+  .mk-credit *{box-sizing:border-box}
+  .mk-logo{width:18px;height:18px;flex:none}
+  .mk-sep{opacity:.4}
+  .mk-phone{color:inherit;text-decoration:none}
+  .mk-phone:active{color:#fff}
+  </style>
+</main>
+
+
+<div class="image-modal" id="imageModal" data-on-click="if(event.target===this)closeImageModal()">
+  <div class="box">
+    <button class="close" type="button" data-on-click="closeImageModal()">×</button>
+    <button class="m-arrow prev" type="button" aria-label="السابق" data-on-click="stepModal(-1)">‹</button>
+    <img id="modalImage" alt="">
+    <button class="m-arrow next" type="button" aria-label="التالي" data-on-click="stepModal(1)">›</button>
+  </div>
+</div>
+<div class="image-modal list-modal" id="listModal" data-on-click="if(event.target===this)closeListModal()">
+  <div class="box">
+    <button class="close" type="button" data-on-click="closeListModal()">×</button>
+    <div class="modal-title" id="listTitle"></div>
+    <div class="modal-list" id="listBody"></div>
+  </div>
+</div>
+<script src="/shared/home-5.js"></script>
+<script src="/newyear-gold.js?v=5"></script>
+<script src="/newyear-v4.js"></script>
+</body>
+</html>
