@@ -1,0 +1,70 @@
+#!/bin/bash
+. /opt/maxs/telegram.env
+SITE="${SITE:-https://www.mrmaxs.com}"
+REMIND=900
+S=/var/lib/maxs-monitor; mkdir -p $S
+
+tg(){ curl -s -m 10 "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" -d chat_id="$TG_CHAT_ID" --data-urlencode text="$1" >/dev/null || true; }
+bad(){ f="$S/$1"; now=$(date +%s)
+  if [ ! -f "$f" ] || [ $((now-$(cat "$f"))) -ge $REMIND ]; then tg "$2"; echo $now > "$f"; fi; }
+ok(){ f="$S/$1"; if [ -f "$f" ]; then rm -f "$f"; tg "✅ رجع طبيعي: $2"; fi; }
+
+# --- الموقع ---
+r=$(curl -sL -o /dev/null -m 10 -w '%{http_code} %{time_total}' "$SITE")
+code=${r% *}; tt=${r#* }
+if [ "$code" != "200" ]; then bad site "🔴 الموقع واقع أو معلق (HTTP $code)"
+elif awk "BEGIN{exit !($tt>8)}"; then bad site "🟠 الموقع بطيء جداً (${tt}s)"
+else ok site "الموقع"; fi
+
+# --- الخدمات ---
+for s in maxs nginx; do
+  if systemctl is-active --quiet $s; then ok svc-$s "خدمة $s"; else bad svc-$s "🔴 خدمة $s واقفة"; fi
+done
+if docker ps --format '{{.Names}}' | grep -qx supabase-db; then ok db "الداتابيز"; else bad db "🔴 الداتابيز (supabase-db) واقفة"; fi
+u=$(df / --output=pcent | tail -1 | tr -dc 0-9)
+if [ "${u:-0}" -ge 90 ]; then bad disk "🟠 الديسك ${u}% ممتلي"; else ok disk "الديسك"; fi
+
+# --- اختراق: SSH ---
+j=$(journalctl _COMM=sshd --since "1 min ago" --no-pager 2>/dev/null)
+n=$(echo "$j" | grep -c "Failed password\|Invalid user")
+[ "$n" -ge 15 ] && bad ssh-brute "🚨 محاولات دخول SSH فاشلة: $n في دقيقة"
+echo "$j" | grep "Accepted" | while read -r l; do tg "🔑 دخول SSH ناجح: $(echo "$l" | sed 's/.*Accepted/Accepted/')"; done
+
+# --- اختراق: nginx ---
+L=/var/log/nginx/access.log
+d=$(date -d '1 min ago' '+%d/%b/%Y:%H:%M')
+if [ -r $L ]; then
+  m=$(grep -F "[$d" $L)
+  echo "$m" | awk '{c[$1]++} END{for(i in c) if(i!="127.0.0.1" && i!="::1" && c[i]>=200) print i, c[i]}' | while read -r ip n; do
+    bad "flood-${ip//:/_}" "🚨 ضغط مشبوه: $ip عمل $n طلب في دقيقة"; done
+  echo "$m" | awk '$9==401||$9==403{c[$1]++} END{for(i in c) if(i!="127.0.0.1" && i!="::1" && c[i]>=20) print i, c[i]}' | while read -r ip n; do
+    bad "auth-${ip//:/_}" "🚨 $ip جرّب $n طلب مرفوض (401/403) في دقيقة"; done
+  echo "$m" | grep -E '\.env|\.git/|wp-login|phpmyadmin|etc/passwd|\.\./' | awk '{c[$1]++} END{for(i in c) if(i!="127.0.0.1" && i!="::1" && c[i]>=3) print i, c[i]}' | while read -r ip n; do
+    bad "scan-${ip//:/_}" "🚨 $ip بيدوّر على ملفات حساسة ($n طلب)"; done
+fi
+
+# --- الأوردرات ---
+if r=$(docker exec supabase-db psql -U postgres -d postgres -tA -F' ' -c "
+select
+ count(*) filter (where order_status='new' and not is_scheduled and created_at < now()-interval '10 minutes'),
+ count(*) filter (where order_status='preparing' and coalesce(preparing_started_at,created_at) < now()-interval '90 minutes'),
+ count(*) filter (where order_status='out_for_delivery' and coalesce(out_for_delivery_at,created_at) < now()-interval '120 minutes'),
+ coalesce((extract(epoch from now()-max(created_at))/60)::int,99999)
+from public.orders;" 2>/dev/null) && [ -n "$r" ]; then
+  ok ordq "قراءة الأوردرات"
+  read -r o_new o_prep o_out o_mins <<< "$r"
+  if [ "${o_new:-0}" -gt 0 ]; then bad o-new "🟠 $o_new أوردر جديد محدش استلمه بقاله +10 دقايق"; else ok o-new "الأوردرات الجديدة"; fi
+  if [ "${o_prep:-0}" -gt 0 ]; then bad o-prep "🟠 $o_prep أوردر في التحضير بقاله +90 دقيقة"; else ok o-prep "أوردرات التحضير"; fi
+  if [ "${o_out:-0}" -gt 0 ]; then bad o-out "🟠 $o_out أوردر في التوصيل بقاله +120 دقيقة"; else ok o-out "أوردرات التوصيل"; fi
+  h=$((10#$(TZ=Africa/Cairo date +%H)))
+  if [ $h -ge 13 ] && [ $h -le 23 ] && [ "${o_mins:-0}" -ge 120 ]; then
+    bad o-quiet "🟠 مفيش أوردرات جديدة بقالها $o_mins دقيقة"
+  else ok o-quiet "تدفق الأوردرات"; fi
+else
+  bad ordq "🔴 مش قادر أقرا جدول الأوردرات"
+fi
+
+# --- الباك أب ---
+if [ -z "$(find /opt/backups -name 'db-*.sql.gz' -mmin -1560 2>/dev/null)" ]; then
+  bad backup "🔴 مفيش باك أب جديد في آخر 26 ساعة!"
+else ok backup "الباك أب"; fi

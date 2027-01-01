@@ -1,0 +1,19 @@
+{
+  "name": "maxs-ready",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "stamp": "node scripts/stamp.js",
+    "test": "node --test \"test/*.test.js\"",
+    "backup": "node scripts/backup.js",
+    "deploy": "npm test && node scripts/stamp.js && npx vercel --prod"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "web-push": "^3.6.7"
+  }
+}

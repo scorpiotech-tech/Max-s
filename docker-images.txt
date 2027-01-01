@@ -1,0 +1,11 @@
+supabase-storage supabase/storage-api:v1.81.0
+supabase-edge-functions supabase/edge-runtime:v1.77.4
+realtime-dev.supabase-realtime supabase/realtime:v2.143.3
+supabase-meta supabase/postgres-meta:v0.100.0
+supabase-pooler supabase/supavisor:2.9.13
+supabase-auth supabase/gotrue:v2.197.0
+supabase-rest postgrest/postgrest:v14.18
+supabase-envoy envoyproxy/envoy:v1.39.1
+supabase-db supabase/postgres:17.6.1.136
+supabase-studio supabase/studio:2026.10.12-sha-3699278
+supabase-imgproxy darthsim/imgproxy:v3.31.4

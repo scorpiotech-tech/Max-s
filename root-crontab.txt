@@ -1,0 +1,4 @@
+* * * * * /opt/maxs/cron.sh
+0 3 * * * /opt/backups/backup.sh
+0 4 * * * find /opt/maxs/public /opt/maxs/api -name "*.bak*" -mtime +1 -delete
+* * * * * /opt/maxs/monitor.sh >/dev/null 2>&1
